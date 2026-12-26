@@ -22,6 +22,7 @@ export type Item = {
   region: string;
   type: string;
   sku: string;
+  size: string;
   state: string;
   source: string;
   cost: Money;

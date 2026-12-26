@@ -143,7 +143,7 @@ function App() {
           {report?.last_success_at
             ? new Date(report.last_success_at).toLocaleString()
             : "None"}
-          　
+          {" · "}
           {Object.entries(report?.providers ?? {})
             .map(([p, v]) => p.toUpperCase() + " " + v)
             .join(" · ")}
@@ -289,7 +289,7 @@ function App() {
                               <td>{r.region}</td>
                               <td>{r.team}</td>
                               <td>
-                                {r.sku} · {r.type}
+                                {r.size} · {r.type}
                               </td>
                               <td>{r.state}</td>
                               <td>

@@ -1,11 +1,15 @@
 .PHONY: up seed test reset down
-up reset down:
-	@echo "not implemented" >&2
-	@exit 1
-
-test:
-	cd api && ../.venv/bin/python -m pytest
-	cd web && npm run build
+up:
+	docker compose up -d --build --wait api web
 
 seed:
-	docker compose run --rm -e VARIANT api python -m app.seed.writer
+	docker compose exec -T -e VARIANT api python -m app.seed.writer
+
+test:
+	sh e2e/release.sh
+
+reset:
+	docker compose exec -T api python -c 'from tests.integration.client import call; print(call("demo/reset", {"confirm":"RESET"}))'
+
+down:
+	docker compose down

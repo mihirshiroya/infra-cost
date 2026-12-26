@@ -1,0 +1,20 @@
+services:
+  web:
+    ports: !reset []
+  browser:
+    image: infracost-local-browser:1
+    pull_policy: never
+    build:
+      context: ./web
+      dockerfile: Dockerfile.browser
+      additional_contexts:
+        dashboard: service:web
+    networks: [internal]
+    shm_size: 1gb
+    environment:
+      BASE_URL: http://web:3000
+      NO_PROXY: web,localhost,127.0.0.1
+      no_proxy: web,localhost,127.0.0.1
+networks:
+  edge:
+    internal: true

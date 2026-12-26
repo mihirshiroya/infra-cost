@@ -1,27 +1,7 @@
-import json
-from urllib.request import Request, urlopen
-from urllib.error import HTTPError
+from tests.integration.client import call
 from app.seed.smoke import upload
 from app.config import s3, blob
-from app.seed.writer import seed
-
-
-def call(path, data=None, expected=200):
-    method = (
-        "PUT" if path.startswith("budgets/") else "POST" if data is not None else "GET"
-    )
-    req = Request(
-        "http://127.0.0.1:8000/api/" + path,
-        None if data is None else json.dumps(data).encode(),
-        {"Content-Type": "application/json"},
-        method=method,
-    )
-    try:
-        response = urlopen(req, timeout=60)
-    except HTTPError as e:
-        response = e
-    assert response.status == expected, (path, response.status, response.read())
-    return json.load(response)
+from app.seed.writer import seed, snapshots
 
 
 def fail():
@@ -57,5 +37,26 @@ call("budgets/global", dict(amount="300"))
 assert not call("alerts")["alerts"]
 last = fail()
 assert last["stale"] and last["summary"]["spent"] == "132.50"
+call("demo/reset", {"confirm": "RESET"})
+
+a, b = snapshots()
+a.resources[1].days[-1].cpu_pct = None
+b.resources[0].sku = "unlisted"
+upload(
+    s3(),
+    blob(),
+    "snapshot.json",
+    a.model_dump_json().encode(),
+    b.model_dump_json().encode(),
+)
+sid = call("scans", {})["scan_id"]
+assert not call("summary")["complete"]
+assert call("summary")["summary"]["split"]["azure"]["spent"] is None
+assert any(r["status"] == "Unpriced" for r in call("resources")["resources"])
+assert any(
+    f["name"] == "AWS dev" and f["outcome"] == "insufficient_data"
+    for f in call("findings")["findings"]
+)
+call("preview", dict(scan_id=sid, keys=[]), 422)
 call("demo/reset", {"confirm": "RESET"})
 print("HTTP checks passed")

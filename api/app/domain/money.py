@@ -1,4 +1,4 @@
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_UP, localcontext
 import re
 
 
@@ -9,8 +9,8 @@ def parse(value: str) -> Decimal:
 
 
 def usd(value: Decimal | None):
-    return (
-        None
-        if value is None
-        else str(value.quantize(Decimal(".01"), rounding=ROUND_HALF_UP))
-    )
+    if value is None:
+        return None
+    with localcontext() as ctx:
+        ctx.prec = max(ctx.prec, value.adjusted() + 4)
+        return str(value.quantize(Decimal(".01"), rounding=ROUND_HALF_UP))

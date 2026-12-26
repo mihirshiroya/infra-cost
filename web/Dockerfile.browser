@@ -1,0 +1,9 @@
+FROM zenika/alpine-chrome@sha256:eb3378c1ed0079f94db054a5fe1aaa790a254ec0d6bbc67eda052420d86a179d
+COPY --from=dashboard /usr/local/bin/node /usr/local/bin/node
+COPY --from=dashboard /usr/lib/libstdc++.so.6* /usr/lib/
+WORKDIR /home/chrome/suite
+COPY --chown=chrome --from=dashboard /web/node_modules ./node_modules
+COPY --chown=chrome playwright.config.ts package.json ./
+COPY --chown=chrome tests tests
+ENV CHROMIUM=/usr/bin/chromium-browser
+ENTRYPOINT ["node","node_modules/@playwright/test/cli.js","test","--reporter=list","--output=/tmp/results"]

@@ -7,6 +7,12 @@ services:
     networks: [internal]
   api:
     build: ./api
+    image: infracost-local-api:1
+    pull_policy: never
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/openapi.json')"]
+      interval: 2s
+      retries: 25
     volumes: ["./fixtures/april:/fixtures:ro", "data:/data"]
     networks: [internal]
     environment:
@@ -15,6 +21,8 @@ services:
     depends_on: [floci, floci-az]
   web:
     build: ./web
+    image: infracost-local-web:1
+    pull_policy: never
     networks: [internal, edge]
     ports: ["127.0.0.1:3000:3000"]
     depends_on: [api]

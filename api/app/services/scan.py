@@ -67,6 +67,15 @@ def publish(db, pair):
                 r.model_dump(exclude={"days"})
                 | item
                 | dict(provider=p, key=key, source="S3" if p == "aws" else "Blob")
+                | dict(
+                    size=(
+                        str(max(r.days, key=lambda d: d.date).provisioned_gb) + " GB"
+                        if r.type == "disk"
+                        and r.days
+                        and max(r.days, key=lambda d: d.date).provisioned_gb is not None
+                        else r.sku
+                    )
+                )
             )
             db.execute(
                 "insert into resources values(?,?,?,?,?,?,?,?,?)",
