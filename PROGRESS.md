@@ -30,12 +30,12 @@ Evidence: 2026-12-26 · docker compose config -q and python -m pytest (10 tests)
 Evidence: 2026-12-26 · compose down -v, up and python -m app.seed.smoke passed · step 03: pin Floci images and verify storage round trips
 
 ## Step 4: Domain models and money
-- [ ] 4.1 Pydantic snapshot and resource models
-- [ ] 4.2 Input validation, nulls preserved
-- [ ] 4.3 Decimal money helper
-- [ ] 4.4 Resource identity and resource_key
-- [ ] GATE 4 passed
-Evidence: _date | command | result | commit_
+- [x] 4.1 Pydantic snapshot and resource models
+- [x] 4.2 Input validation, nulls preserved
+- [x] 4.3 Decimal money helper
+- [x] 4.4 Resource identity and resource_key
+- [x] GATE 4 passed
+Evidence: 2026-12-26 · python -m pytest (17 tests) passed · step 04: validate snapshot telemetry and decimal amounts
 
 ## Step 5: Fixtures and seeder
 - [ ] 5.1 scenario.json
