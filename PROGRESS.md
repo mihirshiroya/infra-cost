@@ -57,13 +57,13 @@ Evidence: 2026-12-26 · pytest and Compose tests.integration.seed_check passed �
 Evidence: 2026-12-26 · python -m pytest (21 tests) passed · step 06: calculate unrounded daily charges and projections
 
 ## Step 7: Waste detection and preview
-- [ ] 7.1 Idle rule, checked per day
-- [ ] 7.2 Unattached disk rule
-- [ ] 7.3 Outcomes: flagged, healthy, insufficient data
-- [ ] 7.4 Finding fields, savings, checklists
-- [ ] 7.5 Server-side preview
-- [ ] GATE 7 passed
-Evidence: _date | command | result | commit_
+- [x] 7.1 Idle rule, checked per day
+- [x] 7.2 Unattached disk rule
+- [x] 7.3 Outcomes: flagged, healthy, insufficient data
+- [x] 7.4 Finding fields, savings, checklists
+- [x] 7.5 Server-side preview
+- [x] GATE 7 passed
+Evidence: 2026-12-26 · 27 pytest checks and repeat seed_check passed · step 07: correct disk attachment fixtures and evaluate seven-day savings
 
 ## Step 8: Budget rules (pure)
 - [ ] 8.1 Status precedence

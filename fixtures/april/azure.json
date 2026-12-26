@@ -12,7 +12,7 @@
       "sku": "demo-api",
       "type": "compute",
       "state": "running",
-      "attached": false,
+      "attached": null,
       "days": [
         {
           "date": "2026-04-01",
@@ -115,7 +115,7 @@
       "sku": "demo-worker",
       "type": "compute",
       "state": "running",
-      "attached": false,
+      "attached": null,
       "days": [
         {
           "date": "2026-04-01",
@@ -218,7 +218,7 @@
       "sku": "standard",
       "type": "disk",
       "state": "detached",
-      "attached": null,
+      "attached": false,
       "days": [
         {
           "date": "2026-04-01",

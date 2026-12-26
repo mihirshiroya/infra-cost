@@ -12,7 +12,7 @@
       "sku": "demo-web",
       "type": "compute",
       "state": "running",
-      "attached": false,
+      "attached": null,
       "days": [
         {
           "date": "2026-04-01",
@@ -115,7 +115,7 @@
       "sku": "demo-dev",
       "type": "compute",
       "state": "running",
-      "attached": false,
+      "attached": null,
       "days": [
         {
           "date": "2026-04-01",
@@ -217,83 +217,83 @@
       "scope": "demo",
       "sku": "standard",
       "type": "disk",
-      "state": "detached",
-      "attached": null,
+      "state": "attached",
+      "attached": true,
       "days": [
         {
           "date": "2026-04-01",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-02",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-03",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-04",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-05",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-06",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-07",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-08",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-09",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-10",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-11",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-12",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-13",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-14",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         },
         {
           "date": "2026-04-15",
           "provisioned_gb": 100,
-          "unattached_all_day": true
+          "unattached_all_day": false
         }
       ]
     }
