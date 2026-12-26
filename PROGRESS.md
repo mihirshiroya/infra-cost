@@ -1,0 +1,136 @@
+# Progress
+
+Rules: tick [x] only after the check passed. Tick a step's GATE last, then add evidence. Status of a step is COMPLETE
+only when every box in it is ticked.
+
+## Step 1: Repository scaffold and tooling
+- [x] 1.1 Create the layout in docs/IMPLEMENTATION_PLAN.md
+- [x] 1.2 Python project with pinned requirements, ruff, pytest
+- [x] 1.3 Vite React TypeScript app, pinned lockfile, strict mode
+- [x] 1.4 Makefile targets up seed test reset down (stubs exit non-zero with "not implemented", except test)
+- [x] 1.5 .gitignore, .dockerignore, git init
+- [x] GATE 1 passed
+Evidence: 2026-12-26 | make test | 1 pytest passed, TypeScript and Vite build passed | step 01: scaffold InfraCost and pin tooling
+
+## Step 2: Local boundary (network and endpoint guard)
+- [ ] 2.1 compose.yaml with floci, floci-az, api, web
+- [ ] 2.2 Internal network; only web on edge; publish loopback :3000
+- [ ] 2.3 Endpoint guard with exact allow-list
+- [ ] 2.4 Dummy credentials and settings
+- [ ] 2.5 Client timeouts, retries, no redirects
+- [ ] GATE 2 passed
+Evidence: _date | command | result | commit_
+
+## Step 3: Emulator connectivity and image pinning
+- [ ] 3.1 Confirm ports, env vars, Azure account path from current quickstarts
+- [ ] 3.2 Smoke script writes and reads both emulators
+- [ ] 3.3 SDK readiness retry with deadline
+- [ ] 3.4 Pin both images by digest (image@sha256:...)
+- [ ] GATE 3 passed
+Evidence: _date | command | result | commit_
+
+## Step 4: Domain models and money
+- [ ] 4.1 Pydantic snapshot and resource models
+- [ ] 4.2 Input validation, nulls preserved
+- [ ] 4.3 Decimal money helper
+- [ ] 4.4 Resource identity and resource_key
+- [ ] GATE 4 passed
+Evidence: _date | command | result | commit_
+
+## Step 5: Fixtures and seeder
+- [ ] 5.1 scenario.json
+- [ ] 5.2 rates.json
+- [ ] 5.3 Six resources, April 1-15 fixtures
+- [ ] 5.4 make seed uploads both snapshots (no DB writes)
+- [ ] 5.5 Seed variant dev-cpu12
+- [ ] GATE 5 passed
+Evidence: _date | command | result | commit_
+
+## Step 6: Pricing engine (pure functions)
+- [ ] 6.1 Compute day = hours x hourly rate
+- [ ] 6.2 Disk day = GB x monthly rate / days in month
+- [ ] 6.3 Month-to-date over completed UTC days only; sum unrounded
+- [ ] 6.4 Projection = MTD x days in month / completed days
+- [ ] 6.5 Unknown rate = Unpriced; missing hours/GB = incomplete
+- [ ] 6.6 Per-resource cost breakdown
+- [ ] GATE 6 passed
+Evidence: _date | command | result | commit_
+
+## Step 7: Waste detection and preview
+- [ ] 7.1 Idle rule, checked per day
+- [ ] 7.2 Unattached disk rule
+- [ ] 7.3 Outcomes: flagged, healthy, insufficient data
+- [ ] 7.4 Finding fields, savings, checklists
+- [ ] 7.5 Server-side preview
+- [ ] GATE 7 passed
+Evidence: _date | command | result | commit_
+
+## Step 8: Budget rules (pure)
+- [ ] 8.1 Status precedence
+- [ ] 8.2 Scopes global, aws, azure; one positive limit each
+- [ ] 8.3 Alert transition function
+- [ ] 8.4 Alerts are per budget per UTC month; new month starts fresh (inject a test clock)
+- [ ] GATE 8 passed
+Evidence: _date | command | result | commit_
+
+## Step 9: Database and repository
+- [ ] 9.1 Numbered SQL migrations
+- [ ] 9.2 Resources unique on (scan_id, provider, scope, region, type, native_id); daily rows unique on
+resource + date
+- [ ] 9.3 budgets and alerts (with acknowledgement) live outside scan data
+- [ ] 9.4 Money columns TEXT. Foreign keys on
+- [ ] 9.5 Default budget inserted only when the database is first initialised
+- [ ] GATE 9 passed
+Evidence: _date | command | result | commit_
+
+## Step 10: Ingestion and scan pipeline
+- [ ] 10.1 S3 and Blob readers returning the same Snapshot type, with bounded timeouts
+- [ ] 10.2 Reject different revisions/scenarios, malformed JSON, duplicate identities
+- [ ] 10.3 One scan lock (second request gets 409)
+- [ ] 10.4 Fetch both -> validate -> calculate -> evaluate budgets -> publish in ONE transaction
+- [ ] 10.5 Failure handling keeps last good scan
+- [ ] GATE 10 passed
+Evidence: _date | command | result | commit_
+
+## Step 11: API
+- [ ] 11.1 Every report returns scan_id, complete, stale, simulated_date, last_success_at, provider status
+- [ ] 11.2 Detail and preview accept scan_id so reports are never mixed
+- [ ] 11.3 Filters q, provider, team, type, state apply to summary and resources alike
+- [ ] 11.4 No-data response on first-run failure
+- [ ] 11.5 Budget PUT validates positive decimal string, then re-evaluates alerts
+- [ ] 11.6 Reset calls the seeder module and clears only InfraCost data
+- [ ] GATE 11 passed
+Evidence: _date | command | result | commit_
+
+## Step 12: UI shell, Overview and Inventory
+- [ ] 12.1 Typed API client; money stays strings
+- [ ] 12.2 Simulation banner and simulated date
+- [ ] 12.3 Overview screen
+- [ ] 12.4 Inventory screen with search and filters
+- [ ] 12.5 Row detail with formula and evidence
+- [ ] GATE 12 passed
+Evidence: _date | command | result | commit_
+
+## Step 13: UI Savings, Budgets and states
+- [ ] 13.1 Savings screen
+- [ ] 13.2 Insufficient data shown separately from healthy
+- [ ] 13.3 Budgets screen and acknowledgement
+- [ ] 13.4 Loading, empty, stale, incomplete, Unpriced, Pending, first-run error, retry
+- [ ] 13.5 Reset button with in-page confirmation
+- [ ] GATE 13 passed
+Evidence: _date | command | result | commit_
+
+## Step 14: Packaging, end-to-end and release
+- [ ] 14.1 Finish make up seed test reset down
+- [ ] 14.2 README: versions and digests, first-time downloads, offline run, troubleshooting, limits
+- [ ] 14.3 Automated six-part demo script in CI
+- [ ] 14.4 Offline runtime check
+- [ ] 14.5 Two resets give identical reports (ignore scan ids and wall-clock timestamps)
+- [ ] GATE 14 passed
+Evidence: _date | command | result | commit_
+
+Release
+- [ ] All 14 gates ticked and re-run together on a fresh clone
+
+Blockers and decisions log
+_none yet_
