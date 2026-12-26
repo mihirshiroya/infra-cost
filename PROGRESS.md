@@ -47,14 +47,14 @@ Evidence: 2026-12-26 · python -m pytest (17 tests) passed · step 04: validate 
 Evidence: 2026-12-26 · pytest and Compose tests.integration.seed_check passed · step 05: seed deterministic AWS and Azure April snapshots
 
 ## Step 6: Pricing engine (pure functions)
-- [ ] 6.1 Compute day = hours x hourly rate
-- [ ] 6.2 Disk day = GB x monthly rate / days in month
-- [ ] 6.3 Month-to-date over completed UTC days only; sum unrounded
-- [ ] 6.4 Projection = MTD x days in month / completed days
-- [ ] 6.5 Unknown rate = Unpriced; missing hours/GB = incomplete
-- [ ] 6.6 Per-resource cost breakdown
-- [ ] GATE 6 passed
-Evidence: _date | command | result | commit_
+- [x] 6.1 Compute day = hours x hourly rate
+- [x] 6.2 Disk day = GB x monthly rate / days in month
+- [x] 6.3 Month-to-date over completed UTC days only; sum unrounded
+- [x] 6.4 Projection = MTD x days in month / completed days
+- [x] 6.5 Unknown rate = Unpriced; missing hours/GB = incomplete
+- [x] 6.6 Per-resource cost breakdown
+- [x] GATE 6 passed
+Evidence: 2026-12-26 · python -m pytest (21 tests) passed · step 06: calculate unrounded daily charges and projections
 
 ## Step 7: Waste detection and preview
 - [ ] 7.1 Idle rule, checked per day
