@@ -112,13 +112,13 @@ Evidence: 2026-12-26 · pytest and python -m tests.integration.http_check passed
 Evidence: 2026-12-26 · Playwright inventory and overview passed · step 12: build cost overview, trend and searchable inventory
 
 ## Step 13: UI Savings, Budgets and states
-- [ ] 13.1 Savings screen
-- [ ] 13.2 Insufficient data shown separately from healthy
-- [ ] 13.3 Budgets screen and acknowledgement
-- [ ] 13.4 Loading, empty, stale, incomplete, Unpriced, Pending, first-run error, retry
-- [ ] 13.5 Reset button with in-page confirmation
-- [ ] GATE 13 passed
-Evidence: _date | command | result | commit_
+- [x] 13.1 Savings screen
+- [x] 13.2 Insufficient data shown separately from healthy
+- [x] 13.3 Budgets screen and acknowledgement
+- [x] 13.4 Loading, empty, stale, incomplete, Unpriced, Pending, first-run error, retry
+- [x] 13.5 Reset button with in-page confirmation
+- [x] GATE 13 passed
+Evidence: 2026-12-26 · Playwright (2 browser workflows) passed · step 13: preview recommendations and manage acknowledged budget alerts
 
 ## Step 14: Packaging, end-to-end and release
 - [ ] 14.1 Finish make up seed test reset down
