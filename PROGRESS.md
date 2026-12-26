@@ -84,13 +84,13 @@ resource + date
 Evidence: 2026-12-26 · python -m pytest (30 tests) passed · step 09: persist scans and budgets with transactional SQLite migrations
 
 ## Step 10: Ingestion and scan pipeline
-- [ ] 10.1 S3 and Blob readers returning the same Snapshot type, with bounded timeouts
-- [ ] 10.2 Reject different revisions/scenarios, malformed JSON, duplicate identities
-- [ ] 10.3 One scan lock (second request gets 409)
-- [ ] 10.4 Fetch both -> validate -> calculate -> evaluate budgets -> publish in ONE transaction
-- [ ] 10.5 Failure handling keeps last good scan
-- [ ] GATE 10 passed
-Evidence: _date | command | result | commit_
+- [x] 10.1 S3 and Blob readers returning the same Snapshot type, with bounded timeouts
+- [x] 10.2 Reject different revisions/scenarios, malformed JSON, duplicate identities
+- [x] 10.3 One scan lock (second request gets 409)
+- [x] 10.4 Fetch both -> validate -> calculate -> evaluate budgets -> publish in ONE transaction
+- [x] 10.5 Failure handling keeps last good scan
+- [x] GATE 10 passed
+Evidence: 2026-12-26 · sh api/tests/integration/scan.sh (initial, outage, recovery and revision) passed · step 10: publish validated dual-provider scans atomically
 
 ## Step 11: API
 - [ ] 11.1 Every report returns scan_id, complete, stale, simulated_date, last_success_at, provider status

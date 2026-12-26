@@ -7,10 +7,11 @@ services:
     networks: [internal]
   api:
     build: ./api
-    volumes: ["./fixtures/april:/fixtures:ro"]
+    volumes: ["./fixtures/april:/fixtures:ro", "data:/data"]
     networks: [internal]
     environment:
       AWS_EC2_METADATA_DISABLED: "true"
+      INFRA_DB: /data/infra.db
     depends_on: [floci, floci-az]
   web:
     build: ./web
@@ -21,3 +22,5 @@ networks:
   internal:
     internal: true
   edge: {}
+volumes:
+  data: {}
