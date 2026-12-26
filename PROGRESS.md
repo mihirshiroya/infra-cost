@@ -38,13 +38,13 @@ Evidence: 2026-12-26 · compose down -v, up and python -m app.seed.smoke passed 
 Evidence: 2026-12-26 · python -m pytest (17 tests) passed · step 04: validate snapshot telemetry and decimal amounts
 
 ## Step 5: Fixtures and seeder
-- [ ] 5.1 scenario.json
-- [ ] 5.2 rates.json
-- [ ] 5.3 Six resources, April 1-15 fixtures
-- [ ] 5.4 make seed uploads both snapshots (no DB writes)
-- [ ] 5.5 Seed variant dev-cpu12
-- [ ] GATE 5 passed
-Evidence: _date | command | result | commit_
+- [x] 5.1 scenario.json
+- [x] 5.2 rates.json
+- [x] 5.3 Six resources, April 1-15 fixtures
+- [x] 5.4 make seed uploads both snapshots (no DB writes)
+- [x] 5.5 Seed variant dev-cpu12
+- [x] GATE 5 passed
+Evidence: 2026-12-26 · pytest and Compose tests.integration.seed_check passed · step 05: seed deterministic AWS and Azure April snapshots
 
 ## Step 6: Pricing engine (pure functions)
 - [ ] 6.1 Compute day = hours x hourly rate

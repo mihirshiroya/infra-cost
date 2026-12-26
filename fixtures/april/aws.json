@@ -1,0 +1,301 @@
+{
+  "provider": "aws",
+  "revision": 1,
+  "scenario": "april",
+  "resources": [
+    {
+      "id": "aws-web",
+      "name": "AWS web",
+      "team": "Core",
+      "region": "us-east-1",
+      "scope": "demo",
+      "sku": "demo-web",
+      "type": "compute",
+      "state": "running",
+      "attached": false,
+      "days": [
+        {
+          "date": "2026-04-01",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-02",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-03",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-04",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-05",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-06",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-07",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-08",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-09",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-10",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-11",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-12",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-13",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-14",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        },
+        {
+          "date": "2026-04-15",
+          "hours": 24,
+          "cpu_pct": 42,
+          "network_mb": 800
+        }
+      ]
+    },
+    {
+      "id": "aws-dev",
+      "name": "AWS dev",
+      "team": "Labs",
+      "region": "us-east-1",
+      "scope": "demo",
+      "sku": "demo-dev",
+      "type": "compute",
+      "state": "running",
+      "attached": false,
+      "days": [
+        {
+          "date": "2026-04-01",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-02",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-03",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-04",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-05",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-06",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-07",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-08",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-09",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-10",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-11",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-12",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-13",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-14",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        },
+        {
+          "date": "2026-04-15",
+          "hours": 24,
+          "cpu_pct": 2,
+          "network_mb": 20
+        }
+      ]
+    },
+    {
+      "id": "aws-data",
+      "name": "AWS data",
+      "team": "Core",
+      "region": "us-east-1",
+      "scope": "demo",
+      "sku": "standard",
+      "type": "disk",
+      "state": "detached",
+      "attached": null,
+      "days": [
+        {
+          "date": "2026-04-01",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-02",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-03",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-04",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-05",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-06",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-07",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-08",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-09",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-10",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-11",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-12",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-13",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-14",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-15",
+          "provisioned_gb": 100,
+          "unattached_all_day": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "rates": [
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "type": "compute",
+      "sku": "demo-web",
+      "price": "0.10",
+      "unit": "hour"
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "type": "compute",
+      "sku": "demo-dev",
+      "price": "0.05",
+      "unit": "hour"
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "type": "disk",
+      "sku": "standard",
+      "price": "0.10",
+      "unit": "GB-month"
+    },
+    {
+      "provider": "azure",
+      "region": "eastus",
+      "type": "compute",
+      "sku": "demo-api",
+      "price": "0.15",
+      "unit": "hour"
+    },
+    {
+      "provider": "azure",
+      "region": "eastus",
+      "type": "compute",
+      "sku": "demo-worker",
+      "price": "0.05",
+      "unit": "hour"
+    },
+    {
+      "provider": "azure",
+      "region": "eastus",
+      "type": "disk",
+      "sku": "standard",
+      "price": "0.06",
+      "unit": "GB-month"
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "provider": "azure",
+  "revision": 1,
+  "scenario": "april",
+  "resources": [
+    {
+      "id": "azure-api",
+      "name": "Azure API",
+      "team": "Core",
+      "region": "eastus",
+      "scope": "demo",
+      "sku": "demo-api",
+      "type": "compute",
+      "state": "running",
+      "attached": false,
+      "days": [
+        {
+          "date": "2026-04-01",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-02",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-03",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-04",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-05",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-06",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-07",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-08",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-09",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-10",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-11",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-12",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-13",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-14",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        },
+        {
+          "date": "2026-04-15",
+          "hours": 24,
+          "cpu_pct": 30,
+          "network_mb": 500
+        }
+      ]
+    },
+    {
+      "id": "azure-worker",
+      "name": "Azure worker",
+      "team": "Labs",
+      "region": "eastus",
+      "scope": "demo",
+      "sku": "demo-worker",
+      "type": "compute",
+      "state": "running",
+      "attached": false,
+      "days": [
+        {
+          "date": "2026-04-01",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-02",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-03",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-04",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-05",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-06",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-07",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-08",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-09",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-10",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-11",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-12",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-13",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-14",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        },
+        {
+          "date": "2026-04-15",
+          "hours": 24,
+          "cpu_pct": 3,
+          "network_mb": 400
+        }
+      ]
+    },
+    {
+      "id": "azure-archive",
+      "name": "Azure archive",
+      "team": "Labs",
+      "region": "eastus",
+      "scope": "demo",
+      "sku": "standard",
+      "type": "disk",
+      "state": "detached",
+      "attached": null,
+      "days": [
+        {
+          "date": "2026-04-01",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-02",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-03",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-04",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-05",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-06",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-07",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-08",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-09",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-10",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-11",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-12",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-13",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-14",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        },
+        {
+          "date": "2026-04-15",
+          "provisioned_gb": 50,
+          "unattached_all_day": true
+        }
+      ]
+    }
+  ]
+}
