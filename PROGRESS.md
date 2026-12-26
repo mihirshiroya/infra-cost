@@ -66,12 +66,12 @@ Evidence: 2026-12-26 · python -m pytest (21 tests) passed · step 06: calculate
 Evidence: 2026-12-26 · 27 pytest checks and repeat seed_check passed · step 07: correct disk attachment fixtures and evaluate seven-day savings
 
 ## Step 8: Budget rules (pure)
-- [ ] 8.1 Status precedence
-- [ ] 8.2 Scopes global, aws, azure; one positive limit each
-- [ ] 8.3 Alert transition function
-- [ ] 8.4 Alerts are per budget per UTC month; new month starts fresh (inject a test clock)
-- [ ] GATE 8 passed
-Evidence: _date | command | result | commit_
+- [x] 8.1 Status precedence
+- [x] 8.2 Scopes global, aws, azure; one positive limit each
+- [x] 8.3 Alert transition function
+- [x] 8.4 Alerts are per budget per UTC month; new month starts fresh (inject a test clock)
+- [x] GATE 8 passed
+Evidence: 2026-12-26 · python -m pytest (29 tests) passed · step 08: evaluate scoped budgets and monthly alert transitions
 
 ## Step 9: Database and repository
 - [ ] 9.1 Numbered SQL migrations
