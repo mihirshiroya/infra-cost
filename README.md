@@ -21,3 +21,9 @@ Start each service in a separate terminal from the root.
 
 Check the API metadata at /openapi.json on port 8000 and the simulation shell on port 3000.
 The Compose lifecycle targets are placeholders. See [progress](PROGRESS.md) for remaining gates.
+
+## Local emulators
+
+The [Floci quickstart](https://github.com/floci-io/floci#quick-start) uses HTTP port 4566 with dummy credentials.
+The [Floci AZ quickstart](https://github.com/floci-io/floci-az#quick-start) uses port 4577 and path /devstoreaccount1 for Blob storage. Neither requires extra environment variables for these operations.
+Compose pins Floci 2.7.0 and Floci AZ 0.20.0 by digest. The API uses Python 3.12.12.

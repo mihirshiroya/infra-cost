@@ -22,12 +22,12 @@ Evidence: 2026-12-26 | make test | 1 pytest passed, TypeScript and Vite build pa
 Evidence: 2026-12-26 · docker compose config -q and python -m pytest (10 tests) passed · step 02: isolate emulator networks and validate SDK endpoints
 
 ## Step 3: Emulator connectivity and image pinning
-- [ ] 3.1 Confirm ports, env vars, Azure account path from current quickstarts
-- [ ] 3.2 Smoke script writes and reads both emulators
-- [ ] 3.3 SDK readiness retry with deadline
-- [ ] 3.4 Pin both images by digest (image@sha256:...)
-- [ ] GATE 3 passed
-Evidence: _date | command | result | commit_
+- [x] 3.1 Confirm ports, env vars, Azure account path from current quickstarts
+- [x] 3.2 Smoke script writes and reads both emulators
+- [x] 3.3 SDK readiness retry with deadline
+- [x] 3.4 Pin both images by digest (image@sha256:...)
+- [x] GATE 3 passed
+Evidence: 2026-12-26 · compose down -v, up and python -m app.seed.smoke passed · step 03: pin Floci images and verify storage round trips
 
 ## Step 4: Domain models and money
 - [ ] 4.1 Pydantic snapshot and resource models
