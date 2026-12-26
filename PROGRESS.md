@@ -74,14 +74,14 @@ Evidence: 2026-12-26 · 27 pytest checks and repeat seed_check passed · step 07
 Evidence: 2026-12-26 · python -m pytest (29 tests) passed · step 08: evaluate scoped budgets and monthly alert transitions
 
 ## Step 9: Database and repository
-- [ ] 9.1 Numbered SQL migrations
-- [ ] 9.2 Resources unique on (scan_id, provider, scope, region, type, native_id); daily rows unique on
+- [x] 9.1 Numbered SQL migrations
+- [x] 9.2 Resources unique on (scan_id, provider, scope, region, type, native_id); daily rows unique on
 resource + date
-- [ ] 9.3 budgets and alerts (with acknowledgement) live outside scan data
-- [ ] 9.4 Money columns TEXT. Foreign keys on
-- [ ] 9.5 Default budget inserted only when the database is first initialised
-- [ ] GATE 9 passed
-Evidence: _date | command | result | commit_
+- [x] 9.3 budgets and alerts (with acknowledgement) live outside scan data
+- [x] 9.4 Money columns TEXT. Foreign keys on
+- [x] 9.5 Default budget inserted only when the database is first initialised
+- [x] GATE 9 passed
+Evidence: 2026-12-26 · python -m pytest (30 tests) passed · step 09: persist scans and budgets with transactional SQLite migrations
 
 ## Step 10: Ingestion and scan pipeline
 - [ ] 10.1 S3 and Blob readers returning the same Snapshot type, with bounded timeouts
