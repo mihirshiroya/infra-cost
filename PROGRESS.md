@@ -93,14 +93,14 @@ Evidence: 2026-12-26 · python -m pytest (30 tests) passed · step 09: persist s
 Evidence: 2026-12-26 · sh api/tests/integration/scan.sh (initial, outage, recovery and revision) passed · step 10: publish validated dual-provider scans atomically
 
 ## Step 11: API
-- [ ] 11.1 Every report returns scan_id, complete, stale, simulated_date, last_success_at, provider status
-- [ ] 11.2 Detail and preview accept scan_id so reports are never mixed
-- [ ] 11.3 Filters q, provider, team, type, state apply to summary and resources alike
-- [ ] 11.4 No-data response on first-run failure
-- [ ] 11.5 Budget PUT validates positive decimal string, then re-evaluates alerts
-- [ ] 11.6 Reset calls the seeder module and clears only InfraCost data
-- [ ] GATE 11 passed
-Evidence: _date | command | result | commit_
+- [x] 11.1 Every report returns scan_id, complete, stale, simulated_date, last_success_at, provider status
+- [x] 11.2 Detail and preview accept scan_id so reports are never mixed
+- [x] 11.3 Filters q, provider, team, type, state apply to summary and resources alike
+- [x] 11.4 No-data response on first-run failure
+- [x] 11.5 Budget PUT validates positive decimal string, then re-evaluates alerts
+- [x] 11.6 Reset calls the seeder module and clears only InfraCost data
+- [x] GATE 11 passed
+Evidence: 2026-12-26 · pytest and python -m tests.integration.http_check passed · step 11: serve consistent reports, budget edits and confirmed resets
 
 ## Step 12: UI shell, Overview and Inventory
 - [ ] 12.1 Typed API client; money stays strings
