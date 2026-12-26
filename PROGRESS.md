@@ -13,13 +13,13 @@ only when every box in it is ticked.
 Evidence: 2026-12-26 | make test | 1 pytest passed, TypeScript and Vite build passed | step 01: scaffold InfraCost and pin tooling
 
 ## Step 2: Local boundary (network and endpoint guard)
-- [ ] 2.1 compose.yaml with floci, floci-az, api, web
-- [ ] 2.2 Internal network; only web on edge; publish loopback :3000
-- [ ] 2.3 Endpoint guard with exact allow-list
-- [ ] 2.4 Dummy credentials and settings
-- [ ] 2.5 Client timeouts, retries, no redirects
-- [ ] GATE 2 passed
-Evidence: _date | command | result | commit_
+- [x] 2.1 compose.yaml with floci, floci-az, api, web
+- [x] 2.2 Internal network; only web on edge; publish loopback :3000
+- [x] 2.3 Endpoint guard with exact allow-list
+- [x] 2.4 Dummy credentials and settings
+- [x] 2.5 Client timeouts, retries, no redirects
+- [x] GATE 2 passed
+Evidence: 2026-12-26 · docker compose config -q and python -m pytest (10 tests) passed · step 02: isolate emulator networks and validate SDK endpoints
 
 ## Step 3: Emulator connectivity and image pinning
 - [ ] 3.1 Confirm ports, env vars, Azure account path from current quickstarts

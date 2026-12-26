@@ -1,1 +1,22 @@
-services: {}
+services:
+  floci:
+    image: floci/floci
+    networks: [internal]
+  floci-az:
+    image: floci/floci-az
+    networks: [internal]
+  api:
+    build: ./api
+    networks: [internal]
+    environment:
+      AWS_EC2_METADATA_DISABLED: "true"
+    depends_on: [floci, floci-az]
+  web:
+    build: ./web
+    networks: [internal, edge]
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+networks:
+  internal:
+    internal: true
+  edge: {}
