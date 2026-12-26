@@ -103,13 +103,13 @@ Evidence: 2026-12-26 · sh api/tests/integration/scan.sh (initial, outage, recov
 Evidence: 2026-12-26 · pytest and python -m tests.integration.http_check passed · step 11: serve consistent reports, budget edits and confirmed resets
 
 ## Step 12: UI shell, Overview and Inventory
-- [ ] 12.1 Typed API client; money stays strings
-- [ ] 12.2 Simulation banner and simulated date
-- [ ] 12.3 Overview screen
-- [ ] 12.4 Inventory screen with search and filters
-- [ ] 12.5 Row detail with formula and evidence
-- [ ] GATE 12 passed
-Evidence: _date | command | result | commit_
+- [x] 12.1 Typed API client; money stays strings
+- [x] 12.2 Simulation banner and simulated date
+- [x] 12.3 Overview screen
+- [x] 12.4 Inventory screen with search and filters
+- [x] 12.5 Row detail with formula and evidence
+- [x] GATE 12 passed
+Evidence: 2026-12-26 · Playwright inventory and overview passed · step 12: build cost overview, trend and searchable inventory
 
 ## Step 13: UI Savings, Budgets and states
 - [ ] 13.1 Savings screen
