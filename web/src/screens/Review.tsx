@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { api, cash, type Finding } from "../api/client";
 import { Evidence } from "../components/Evidence";
 type Budget = {
+  spent: string | null;
+  projected: string | null;
   scope: string;
   amount: string;
   status: string | null;
@@ -124,6 +126,23 @@ export function Review({
                 />
                 <button>Save {scope}</button>
               </form>
+              {budget && (
+                <div className="usage">
+                  <div className="line">
+                    <span>
+                      {cash(budget.spent)} spent of {cash(budget.amount)}
+                    </span>
+                    <span>{cash(budget.projected)} projected</span>
+                  </div>
+                  {budget.spent !== null && (
+                    <progress
+                      aria-label={scope + " budget used"}
+                      value={Number(budget.spent)}
+                      max={Number(budget.amount)}
+                    />
+                  )}
+                </div>
+              )}
             </section>
           );
         })}
@@ -144,35 +163,40 @@ export function Review({
         )}
       </section>
       {!flagged.length && <p>No flagged resources</p>}
-      {flagged.map((f) => (
-        <section key={f.key}>
-          <div className="line">
-            <h2>
-              <input
-                type="checkbox"
-                aria-label={"Select " + f.name}
-                disabled={f.saving === null}
-                checked={selected.includes(f.key)}
-                onChange={(e) =>
-                  select(
-                    e.target.checked
-                      ? [...selected, f.key]
-                      : selected.filter((k) => k !== f.key),
-                  )
-                }
-              />{" "}
-              {f.name}
-            </h2>
-            <strong>{cash(f.saving)} / month</strong>
-          </div>
-          <p>Risk · {f.risk}</p>
-          {f.action}
-          <Evidence finding={f} />
-        </section>
-      ))}
+      <div className="recommendations">
+        {flagged.map((f) => (
+          <section key={f.key}>
+            <div className="line">
+              <h2>
+                <input
+                  type="checkbox"
+                  aria-label={"Select " + f.name}
+                  disabled={f.saving === null}
+                  checked={selected.includes(f.key)}
+                  onChange={(e) =>
+                    select(
+                      e.target.checked
+                        ? [...selected, f.key]
+                        : selected.filter((k) => k !== f.key),
+                    )
+                  }
+                />{" "}
+                {f.name}
+              </h2>
+              <strong>{cash(f.saving)} / month</strong>
+            </div>
+            <p className="risk">Risk · {f.risk}</p>
+            {f.action}
+            <Evidence finding={f} />
+          </section>
+        ))}
+      </div>
       {["insufficient_data", "healthy"].map((outcome) => (
         <section key={outcome}>
           <h3>{outcome === "healthy" ? "Healthy" : "Insufficient data"}</h3>
+          {!data.findings.some((f) => f.outcome === outcome) && (
+            <small>No resources in this group</small>
+          )}
           {data.findings
             .filter((f) => f.outcome === outcome)
             .map((f) => (

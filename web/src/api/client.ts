@@ -10,7 +10,11 @@ export type Meta = {
 };
 type Total = { spent: Money; projected: Money };
 export type Summary = Total & {
-  trend: { date: string; cost: string }[];
+  trend: { date: string; cost: string; cumulative: string }[];
+  groups: Record<
+    string,
+    Record<string, Total & { count: number; share: string | null }>
+  >;
   split: Record<string, Total>;
 };
 export type Item = {

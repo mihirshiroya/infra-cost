@@ -5,6 +5,7 @@ import { extname } from "node:path";
 const types = {
   ".js": "text/javascript",
   ".css": "text/css",
+  ".woff2": "font/woff2",
   ".html": "text/html",
 };
 createServer(async (req, res) => {
@@ -29,7 +30,7 @@ createServer(async (req, res) => {
     return;
   }
   const path = req.url === "/" ? "/index.html" : req.url;
-  if (!/^\/(assets\/)?[\w-]+\.(html|js|css)$/.test(path))
+  if (!/^\/(assets\/)?[\w-]+\.(html|js|css|woff2)$/.test(path))
     return res.writeHead(404).end();
   try {
     const content = await readFile("dist" + path);

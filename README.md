@@ -72,3 +72,9 @@ Run a single API process. The scan lock is process-local.
 | Test-only Alpine Chromium 124.0.6367.78 | `sha256:eb3378c1ed0079f94db054a5fe1aaa790a254ec0d6bbc67eda052420d86a179d` |
 
 The test browser runs only against the isolated local web service. Playwright is pinned in `web/package-lock.json`.
+
+## Exploring spend
+
+Use **By provider**, **By team** or **By type** to compare shares of the filtered monthly spend. Select a legend row to inspect the matching inventory and export it as CSV. Switch the trend between daily and cumulative spend. The API computes all monetary totals before rounding. Budget limits and savings stay independent of inventory filters.
+
+The grouping and drill-down workflow draws on [Microsoft Cost Management guidance](https://learn.microsoft.com/azure/cost-management-billing/costs/customize-cost-analysis-views). Inter Variable 5.2.6 and Lucide SVG artwork 0.468.0 are bundled locally. Their licenses are in web/src/assets.
