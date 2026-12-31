@@ -64,3 +64,12 @@ export async function api<T>(
   return res.json();
 }
 export const cash = (value: Money) => (value === null ? "—" : "$" + value);
+
+export type Budget = Total & {
+  scope: string;
+  amount: string;
+  status: string | null;
+  overrun: string | null;
+};
+export const displayName = (key: string) =>
+  key === "aws" ? "AWS" : key[0].toUpperCase() + key.slice(1);

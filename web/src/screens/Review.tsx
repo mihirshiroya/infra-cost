@@ -1,14 +1,8 @@
 import { useState, useEffect } from "react";
 import { api, cash, type Finding } from "../api/client";
 import { Evidence } from "../components/Evidence";
-type Budget = {
-  spent: string | null;
-  projected: string | null;
-  scope: string;
-  amount: string;
-  status: string | null;
-  overrun: string | null;
-};
+import { displayName, type Budget } from "../api/client";
+import { Icon } from "../components/Icon";
 type Alert = {
   id: number;
   scope: string;
@@ -20,33 +14,38 @@ export function Review({
   page,
   id,
   run,
+  busy,
+  budgets,
 }: {
   page: string;
   id: number;
+  budgets: Budget[];
+  busy: boolean;
   run: (fn: () => Promise<unknown>) => Promise<void>;
 }) {
   const [data, setData] = useState<{
     findings: Finding[];
-    budgets: Budget[];
+
     alerts: Alert[];
   }>();
   const [selected, select] = useState<string[]>([]);
   const [error, setError] = useState("");
+  const [previewError, setPreviewError] = useState("");
   const [result, setResult] = useState<{ estimate: string; savings: string }>();
   useEffect(() => {
     let active = true;
     Promise.all([
       api<{ findings: Finding[] }>("findings"),
-      api<{ budgets: Budget[] }>("budgets"),
+
       api<{ alerts: Alert[] }>("alerts"),
     ])
-      .then(([f, b, a]) => {
-        if ([f, b, a].some((x) => x.scan_id !== id))
+      .then(([f, a]) => {
+        if ([f, a].some((x) => x.scan_id !== id))
           throw Error("Report changed. Refresh to continue.");
         if (active)
           setData({
             findings: f.findings,
-            budgets: b.budgets,
+
             alerts: a.alerts,
           });
       })
@@ -58,6 +57,7 @@ export function Review({
   useEffect(() => {
     let active = true;
     setResult(undefined);
+    setPreviewError("");
     if (selected.length)
       api<{ estimate: string; savings: string }>("preview", {
         scan_id: id,
@@ -67,7 +67,7 @@ export function Review({
           if (active) setResult(r);
         })
         .catch((e) => {
-          if (active) setError(e.message);
+          if (active) setPreviewError(e.message);
         });
     return () => {
       active = false;
@@ -82,11 +82,18 @@ export function Review({
         {!data.alerts.length && <p>No active alerts</p>}
         {data.alerts.map((a) => (
           <aside key={a.id} className="line">
-            {a.scope.toUpperCase()} · {a.status}
+            <span>
+              <Icon name="bell" size={16} />
+              {displayName(a.scope)} ·{" "}
+              {a.status === "Forecast over"
+                ? "Projected to exceed budget"
+                : a.status}
+            </span>
             {a.acknowledged ? (
               <strong>Acknowledged</strong>
             ) : (
               <button
+                disabled={busy}
                 onClick={() => run(() => api("alerts/" + a.id + "/ack", {}))}
               >
                 Acknowledge
@@ -94,11 +101,14 @@ export function Review({
             )}
           </aside>
         ))}
-        <h2>Monthly limits</h2>
+        <h2 className="subheading">Monthly limits</h2>
+        <p>
+          Each limit applies to the full scope, regardless of inventory filters.
+        </p>
         {["global", "aws", "azure"].map((scope) => {
-          const budget = data.budgets.find((b) => b.scope === scope);
+          const budget = budgets.find((b) => b.scope === scope);
           return (
-            <section key={scope}>
+            <section className="budgetRow" key={scope}>
               <form
                 className="line"
                 onSubmit={(e) => {
@@ -107,24 +117,36 @@ export function Review({
                   run(() => api("budgets/" + scope, { amount }, "PUT"));
                 }}
               >
-                <strong>{scope.toUpperCase()}</strong>
+                <h3>{displayName(scope)}</h3>
                 <span>
-                  {budget?.status ?? (budget ? "Incomplete" : "No limit")}
+                  {budget?.status === "Forecast over"
+                    ? "Forecast"
+                    : (budget?.status ?? (budget ? "Incomplete" : "No limit"))}
                 </span>
                 {budget?.overrun &&
                   !budget.overrun.startsWith("-") &&
                   budget.overrun !== "0.00" && (
-                    <strong>{cash(budget.overrun)} over forecast limit</strong>
+                    <strong className="warning">
+                      {cash(budget.overrun)} over budget
+                    </strong>
                   )}
-                <input
-                  name="amount"
-                  aria-label={scope + " limit"}
-                  required
-                  inputMode="decimal"
-                  pattern="[0-9]+([.][0-9]+)?"
-                  defaultValue={budget?.amount}
-                />
-                <button>Save {scope}</button>
+                <div className="limit">
+                  <label>
+                    $
+                    <input
+                      name="amount"
+                      aria-label={scope + " limit"}
+                      required
+                      inputMode="decimal"
+                      pattern="[0-9]+([.][0-9]+)?"
+                      defaultValue={budget?.amount}
+                      placeholder="Set a limit"
+                    />
+                  </label>
+                  <button disabled={busy} aria-label={"Save " + scope}>
+                    Save
+                  </button>
+                </div>
               </form>
               {budget && (
                 <div className="usage">
@@ -151,48 +173,68 @@ export function Review({
   const flagged = data.findings.filter((f) => f.outcome === "flagged");
   return (
     <>
-      <section className="hero">
-        <h2>Next 30 days · what if?</h2>
+      <section className="hero preview" aria-live="polite">
         {result ? (
-          <div>
-            Monthly savings <b>{cash(result.savings)}</b>New estimate{" "}
-            <strong>{cash(result.estimate)}</strong>
-          </div>
+          <>
+            <div>
+              <span>Monthly savings</span>
+              <b>{cash(result.savings)}</b>
+            </div>
+            <div>
+              <span>New estimate</span>
+              <strong>{cash(result.estimate)}</strong>
+            </div>
+            <p>
+              {selected.length} selected. This preview leaves resources and
+              alerts unchanged.
+            </p>
+          </>
         ) : (
-          "Select recommendations to preview potential savings."
+          <>
+            <h2>Preview savings</h2>
+            <p>
+              {previewError ||
+                (selected.length
+                  ? "Calculating the estimate…"
+                  : "Select recommendations to see how they affect the next 30 days of spending.")}
+            </p>
+          </>
         )}
       </section>
+      <h2 className="subheading">Recommendations</h2>
       {!flagged.length && <p>No flagged resources</p>}
       <div className="recommendations">
         {flagged.map((f) => (
           <section key={f.key}>
             <div className="line">
-              <h2>
-                <input
-                  type="checkbox"
-                  aria-label={"Select " + f.name}
-                  disabled={f.saving === null}
-                  checked={selected.includes(f.key)}
-                  onChange={(e) =>
-                    select(
-                      e.target.checked
-                        ? [...selected, f.key]
-                        : selected.filter((k) => k !== f.key),
-                    )
-                  }
-                />{" "}
-                {f.name}
-              </h2>
-              <strong>{cash(f.saving)} / month</strong>
+              <h3>
+                <label>
+                  <input
+                    type="checkbox"
+                    aria-label={"Select " + f.name}
+                    disabled={f.saving === null}
+                    checked={selected.includes(f.key)}
+                    onChange={(e) =>
+                      select(
+                        e.target.checked
+                          ? [...selected, f.key]
+                          : selected.filter((k) => k !== f.key),
+                      )
+                    }
+                  />{" "}
+                  {f.name}
+                </label>
+              </h3>
+              <strong className="good">{cash(f.saving)} / month</strong>
             </div>
-            <p className="risk">Risk · {f.risk}</p>
-            {f.action}
+            <p>{f.action}</p>
+            <small>Risk · {f.risk}</small>
             <Evidence finding={f} />
           </section>
         ))}
       </div>
       {["insufficient_data", "healthy"].map((outcome) => (
-        <section key={outcome}>
+        <section className="other" key={outcome}>
           <h3>{outcome === "healthy" ? "Healthy" : "Insufficient data"}</h3>
           {!data.findings.some((f) => f.outcome === outcome) && (
             <small>No resources in this group</small>

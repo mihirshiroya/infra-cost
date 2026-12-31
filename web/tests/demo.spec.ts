@@ -31,7 +31,9 @@ test("review savings and budgets", async ({ page }) => {
   await expect(page.locator(".hero b")).toHaveText("$39.00");
   await expect(page.locator(".hero strong")).toHaveText("$226.00");
   await button("Budgets").click();
-  await expect(page.getByText(/15.00 over forecast/)).toBeVisible();
+  await expect(
+    page.getByText("$15.00 over budget", { exact: true }),
+  ).toBeVisible();
   await button("Acknowledge").click();
   await expect(page.getByText("Acknowledged")).toBeVisible();
   await page.reload();
@@ -71,6 +73,44 @@ test("mobile navigation and viewport", async ({ page }) => {
     await page.getByRole("button", { name: "Navigation" }).click();
     await page.getByRole("button", { name, exact: true }).click();
     await expect(page.locator("main")).toBeVisible();
+    expect(
+      await page
+        .locator("main")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true);
+  }
+});
+
+test("full workspace and keyboard return", async ({ page }) => {
+  await page.goto("/");
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await button("Daily").click();
+  await expect(page.locator(".recharts-bar-rectangle")).toHaveCount(15);
+  await button("Cumulative").click();
+  await expect(page.locator(".recharts-area")).toHaveCount(2);
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("searchbox");
+  await expect(search).toBeFocused();
+  await search.fill("no-such-instance");
+  await expect(page.getByText(/No matching resources/)).toBeVisible();
+  await button("Clear filters").click();
+  await button("AWS dev").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(button("AWS dev")).toBeFocused();
+  await button("Reset demo").click();
+  await page.keyboard.press("Escape");
+  await expect(button("Reset demo")).toBeFocused();
+  for (const width of [1440, 1024, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 860 });
+    expect(await page.locator(".shell").boundingBox()).toEqual({
+      x: 0,
+      y: 0,
+      width,
+      height: 860,
+    });
+    await expect(page.locator("body")).toHaveCSS("background-image", "none");
     expect(
       await page
         .locator("main")
