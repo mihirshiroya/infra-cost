@@ -26,3 +26,24 @@ def test_schema(tmp_path, monkeypatch):
             db.execute(query, ("a",))
             with pytest.raises(sqlite3.IntegrityError):
                 db.execute(query, ("a",))
+
+
+def test_group_and_trend(tmp_path, monkeypatch):
+    from app.services.scan import publish
+    from app.services.report import report
+    from app.seed.writer import snapshots
+
+    monkeypatch.setenv("INFRA_DB", str(tmp_path / "group.db"))
+    migrate()
+    with connect() as db:
+        publish(db, snapshots())
+        summary = report(db)[1]["summary"]
+        assert summary["trend"][-1]["cumulative"] == "132.50"
+        assert summary["groups"]["team"]["Labs"]["spent"] == "37.50"
+        assert summary["groups"]["type"]["disk"]["count"] == 2
+        assert (
+            report(db, provider="aws")[1]["summary"]["groups"]["provider"]["aws"][
+                "share"
+            ]
+            == "100.0"
+        )

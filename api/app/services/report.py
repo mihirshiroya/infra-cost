@@ -41,18 +41,24 @@ def report(db, q="", provider="", team="", type="", state=""):
         p: display(sums([r for r in selected if r["provider"] == p]))
         for p in ("aws", "azure")
     }
+    groups = {}
+    for field in ("provider", "team", "type"):
+        groups[field] = {}
+        for name in sorted({r[field] for r in selected}):
+            subset = [r for r in selected if r[field] == name]
+            part = sums(subset)
+            share = None
+            if summary["spent"]:
+                share = str(round(part["spent"] * 100 / summary["spent"], 1))
+            groups[field][name] = display(part) | dict(count=len(subset), share=share)
     trend = []
+    running = Decimal(0)
     if summary["complete"]:
         for n in range(1, today.day):
             date = str(today.replace(day=n))
-            trend.append(
-                dict(
-                    date=date,
-                    cost=usd(
-                        sum((Decimal(r["daily"][date]) for r in selected), Decimal(0))
-                    ),
-                )
-            )
+            daily = sum((Decimal(r["daily"][date]) for r in selected), Decimal(0))
+            running += daily
+            trend.append(dict(date=date, cost=usd(daily), cumulative=usd(running)))
     findings = []
     for record in db.execute("select payload from findings where scan_id=?", (sid,)):
         f = json.loads(record[0])
@@ -86,7 +92,7 @@ def report(db, q="", provider="", team="", type="", state=""):
     return (
         meta,
         dict(
-            summary=display(summary) | dict(split=split, trend=trend),
+            summary=display(summary) | dict(split=split, trend=trend, groups=groups),
             resources=[r | dict(cost=usd(r["cost"])) for r in selected],
             findings=[f | dict(saving=usd(f["saving"])) for f in findings],
             budgets=budgets,
